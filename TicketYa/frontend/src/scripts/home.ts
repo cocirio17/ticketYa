@@ -13,7 +13,7 @@ const grid = el('event-grid'), featured = el('featured-grid');
 const previous = el<HTMLButtonElement>('catalog-prev'), next = el<HTMLButtonElement>('catalog-next');
 const state = el('catalog-state'), retry = el<HTMLButtonElement>('retry-catalog');
 const owner = getAuthenticatedUserId();
-const active = () => owner !== null && getAuthenticatedUserId() === owner;
+const active = () => getAuthenticatedUserId() === owner;
 const runLatest = latestRequest();
 const runRecommendations = latestRequest();
 const recommendations = el('home-recommendation-grid');
@@ -334,5 +334,6 @@ window.addEventListener('pageshow', event => {
   if (getAuthenticatedUserId() !== owner) location.reload();
   else if (event.persisted) void loadRecommendations();
 });
-if (owner === null) location.replace('/login/?volver=' + encodeURIComponent(location.pathname + location.search + location.hash));
-else { void loadFeatured(); void loadCatalog(); void loadRecommendations(); }
+void loadFeatured();
+void loadCatalog();
+if (owner !== null) void loadRecommendations();
